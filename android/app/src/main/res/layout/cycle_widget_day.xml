@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the cycle widget strip: weekday, date and the Chu kỳ mark.
+     Today's date uses the calendar's today circle. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cycle_widget_day"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/cycle_widget_day_weekday"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeMinTextSize="7sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textColor="@color/cycle_widget_on_background_variant" />
+
+    <TextView
+        android:id="@+id/cycle_widget_day_number"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textColor="@color/cycle_widget_on_background" />
+
+    <TextView
+        android:id="@+id/cycle_widget_day_number_today"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:background="@drawable/cycle_widget_today"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textColor="@color/cycle_widget_on_today"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/cycle_widget_day_mark"
+        android:layout_width="24dp"
+        android:layout_height="12dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:visibility="invisible" />
+</LinearLayout>

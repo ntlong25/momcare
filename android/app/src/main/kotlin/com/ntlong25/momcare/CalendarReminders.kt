@@ -55,6 +55,14 @@ object CalendarReminders {
         arm(context, id, entry.getLong("whenMillis"))
     }
 
+    /// Opens Chu kỳ through MainActivity's notification-tap path, so the
+    /// app's consent, onboarding and mode gates still apply. Also the tap of
+    /// the cycle widgets.
+    fun openCycleIntent(context: Context): Intent =
+        Intent(context, MainActivity::class.java)
+            .setAction(ACTION_OPEN_CYCLE)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
     fun cancel(context: Context, id: Int) {
         prefs(context).edit().remove(id.toString()).apply()
         context.getSystemService(AlarmManager::class.java)
@@ -96,13 +104,10 @@ object CalendarReminders {
             )
         }
 
-        val open = Intent(context, MainActivity::class.java)
-            .setAction(ACTION_OPEN_CYCLE)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val tap = PendingIntent.getActivity(
             context,
             id,
-            open,
+            openCycleIntent(context),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
@@ -133,7 +138,15 @@ class CalendarReminderReceiver : BroadcastReceiver() {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
-            -> CalendarReminders.rearm(context)
+            -> {
+                CalendarReminders.rearm(context)
+                CycleWidgets.refresh(context)
+            }
+            // The cycle widgets pick the new day's entry.
+            CycleWidgets.ACTION_MIDNIGHT,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            -> CycleWidgets.refresh(context)
             else -> CalendarReminders.fire(context, intent)
         }
     }

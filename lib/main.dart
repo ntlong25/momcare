@@ -14,6 +14,7 @@ import 'core/services/maternal_habit_service.dart';
 import 'core/services/appointment_reminder_service.dart';
 import 'core/services/thai_giao_reminder_service.dart';
 import 'core/services/fertility_reminder_service.dart';
+import 'core/services/cycle_widget_service.dart';
 import 'core/utils/app_logger.dart';
 import 'core/data/content_pack_service.dart';
 import 'core/data/pregnancy_weeks_data.dart';
@@ -80,8 +81,10 @@ Future<void> _rescheduleReminders() async {
     await MaternalHabitService.rescheduleEnabledReminders();
     await AppointmentReminderService.rescheduleAll();
     await ThaiGiaoReminderService.rescheduleIfEnabled();
+    // Also rebuilds the home-screen widget's plan.
     await FertilityReminderService.reschedule();
     FertilityReminderService.startWatching();
+    CycleWidgetService.watchDateChanges();
   } catch (e, stackTrace) {
     AppLogger.instance.warning(
       'Could not reschedule reminders',

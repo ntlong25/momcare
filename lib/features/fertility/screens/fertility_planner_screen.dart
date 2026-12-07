@@ -493,49 +493,14 @@ class _FertilityPlannerScreenState
     );
   }
 
+  /// The same mark the home-screen widget shows for [date].
   Widget? _buildDayMarker(DateTime date, CyclePrediction? prediction) {
-    final normalizedDate = DateTime(date.year, date.month, date.day);
-    bool within(DateTime start, DateTime end) =>
-        !normalizedDate.isBefore(start) && !normalizedDate.isAfter(end);
-
-    // Check if it's a period day from cycles
-    bool isPeriodDay = false;
-    for (final cycle in _cycles) {
-      final start = DateTime(
-        cycle.startDate.year,
-        cycle.startDate.month,
-        cycle.startDate.day,
-      );
-      final end = cycle.endDate != null
-          ? DateTime(
-              cycle.endDate!.year,
-              cycle.endDate!.month,
-              cycle.endDate!.day,
-            )
-          : start.add(const Duration(days: 5)); // Default 5 days if no end
-
-      if ((normalizedDate.isAtSameMomentAs(start) ||
-              normalizedDate.isAfter(start)) &&
-          normalizedDate.isBefore(end.add(const Duration(days: 1)))) {
-        isPeriodDay = true;
-        break;
-      }
-    }
-
-    if (isPeriodDay) return _marker(CycleMarkerKind.period);
-
-    if (prediction == null) return null;
-
-    if (within(prediction.earliestOvulation, prediction.latestOvulation)) {
-      return _marker(CycleMarkerKind.ovulation);
-    }
-    if (within(prediction.fertileStart, prediction.fertileEnd)) {
-      return _marker(CycleMarkerKind.fertile);
-    }
-    if (within(prediction.earliestPeriod, prediction.latestPeriod)) {
-      return _marker(CycleMarkerKind.predictedPeriod);
-    }
-    return null;
+    final kind = CycleMarkerKind.on(
+      date,
+      cycles: _cycles,
+      prediction: prediction,
+    );
+    return kind == null ? null : _marker(kind);
   }
 
   Widget _marker(CycleMarkerKind kind) {

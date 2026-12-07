@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview before Android 12, which shows a drawable, not a layout:
+     today's circle and the marks of a sample week. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/cycle_widget_background" />
+            <corners android:radius="24dp" />
+            <size android:width="250dp" android:height="110dp" />
+        </shape>
+    </item>
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:drawable="@drawable/cycle_widget_today"
+        android:gravity="top|start"
+        android:left="15dp"
+        android:top="52dp" />
+    <item
+        android:width="24dp"
+        android:height="12dp"
+        android:drawable="@drawable/cycle_mark_fertile"
+        android:gravity="top|start"
+        android:left="16dp"
+        android:top="82dp" />
+    <item
+        android:width="24dp"
+        android:height="12dp"
+        android:drawable="@drawable/cycle_mark_fertile"
+        android:gravity="top|start"
+        android:left="48dp"
+        android:top="82dp" />
+    <item
+        android:width="24dp"
+        android:height="12dp"
+        android:drawable="@drawable/cycle_mark_ovulation"
+        android:gravity="top|start"
+        android:left="81dp"
+        android:top="82dp" />
+    <item
+        android:width="24dp"
+        android:height="12dp"
+        android:drawable="@drawable/cycle_mark_ovulation"
+        android:gravity="top|start"
+        android:left="113dp"
+        android:top="82dp" />
+</layer-list>
