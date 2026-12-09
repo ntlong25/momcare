@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cycle widget, about 4x2. CycleWidget.kt shows either the message
+     ('MomCare+' or 'Mở MomCare+ để cập nhật') or the content: today's line
+     and the 7-day strip of cycle_widget_day cells. Text uses sp with auto-size,
+     so large fonts shrink to the box instead of clipping. Colours are the
+     app's roles, with dark values in values-night. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cycle_widget_background"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/cycle_widget_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoSizeMaxTextSize="18sp"
+        android:autoSizeMinTextSize="10sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text="@string/cycle_widget_brand"
+        android:textColor="@color/cycle_widget_on_background"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/cycle_widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 'Ngày 12 của chu kỳ' -->
+        <TextView
+            android:id="@+id/cycle_widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:autoSizeMaxTextSize="16sp"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical|start"
+            android:maxLines="1"
+            android:textColor="@color/cycle_widget_on_background"
+            android:textStyle="bold" />
+
+        <!-- Đầy đủ only: the level as the Hôm nay card words it. -->
+        <TextView
+            android:id="@+id/cycle_widget_line"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:autoSizeMaxTextSize="13sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical|start"
+            android:maxLines="1"
+            android:textColor="@color/cycle_widget_on_background_variant"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/cycle_widget_strip"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+    </LinearLayout>
+</FrameLayout>

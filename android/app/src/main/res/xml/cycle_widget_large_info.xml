@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No periodic updates: CycleWidget.kt arms an inexact alarm for local
+     midnight and redraws on boot, update and each new plan from the app. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/cycle_widget_large_description"
+    android:initialLayout="@layout/cycle_widget_large"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="110dp"
+    android:previewImage="@drawable/cycle_widget_large_preview"
+    android:previewLayout="@layout/cycle_widget_large_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

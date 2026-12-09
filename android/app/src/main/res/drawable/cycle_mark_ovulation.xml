@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estimated ovulation: five-point star (CycleMarker star, warning colour). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="12dp"
+    android:viewportWidth="24"
+    android:viewportHeight="12">
+    <path
+        android:fillColor="@color/cycle_widget_ovulation"
+        android:pathData="M12,0L13.59,3.82L17.71,4.15L14.57,6.83L15.53,10.85L12,8.7L8.47,10.85L9.43,6.83L6.29,4.15L10.41,3.82Z" />
+</vector>

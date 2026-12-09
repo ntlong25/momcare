@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview of the cycle widget (Android 12+): a sample week in the
+     Kín đáo style, so the picker shows no fertility words. Same shape as
+     cycle_widget_large.xml with cycle_widget_day cells. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cycle_widget_background"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:gravity="center_vertical|start"
+        android:maxLines="1"
+        android:text="@string/cycle_widget_preview_title"
+        android:textColor="@color/cycle_widget_on_background"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="2dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_1"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="8"
+                android:background="@drawable/cycle_widget_today"
+                android:textColor="@color/cycle_widget_on_today"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="12dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cycle_mark_fertile" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_2"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="9"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="12dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cycle_mark_fertile" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_3"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="10"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="12dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cycle_mark_ovulation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_4"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="11"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="12dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cycle_mark_ovulation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_5"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="12"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <FrameLayout
+                android:layout_width="24dp"
+                android:layout_height="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_6"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="13"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <FrameLayout
+                android:layout_width="24dp"
+                android:layout_height="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:gravity="center"
+                android:text="@string/cycle_widget_weekday_7"
+                android:textColor="@color/cycle_widget_on_background_variant"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:text="14"
+                android:textColor="@color/cycle_widget_on_background"
+                android:textSize="12sp"
+                tools:ignore="HardcodedText" />
+
+            <FrameLayout
+                android:layout_width="24dp"
+                android:layout_height="12dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

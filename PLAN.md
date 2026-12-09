@@ -1316,6 +1316,21 @@ Test round 1: passes on the emulator with the real chooser, inspected and dismis
 Round 2 fixes, covered by tests, not re-run on device: deleting a photo clears the share copies; 'Ảnh gốc' states it may keep file information; review buttons equal height; sheet bottom padding.
 Not tested: share while a slow crop runs, delivery to a real app, iOS, real phone.
 
+## Phase 32: Cycle Home-Screen Widget (Android)
+Status: Completed (2026-12-08). Requested by the user: track the fertile window from the home screen. No new permissions. iOS widget out of scope (needs a Mac).
+
+- Task 32.1 Large widget (about 4x2): today line 'Ngày N của chu kỳ · Khả năng thụ thai: Thấp/Cao/Đỉnh (ước tính)' and a 7-day strip using the app's markers (period dot, fertile band, ovulation star, predicted ring). Small widget (about 2x2): today's level only.
+  Acceptance: the same dates and levels as Chu kỳ and Hôm nay for every day of the plan (unit tests on the precomputed plan).
+- Task 32.2 Stays correct without opening the app: the app precomputes day states for the same 2-cycle horizon as the fertile notifications and the widget picks today's entry at midnight and on boot. Late, stale, past the horizon or no cycles: a neutral 'Mở MomCare+ để cập nhật'.
+  Acceptance: rebuilt on cycle and log changes, LH re-plan, app start, date change.
+- Task 32.3 Privacy: follows the fertile notification style. Kín đáo shows markers and the cycle day only, no fertility words. Pregnancy mode, consent not accepted, or after delete-all: no cycle information.
+  Acceptance: tests for each state; delete-all and mode switch clear the stored plan and refresh the widget.
+- Task 32.4 Tap opens Chu kỳ through the existing gates; widget preview and Vietnamese labels; light and dark.
+
+Results: two providers, 'Lịch chu kỳ' (4x2) and 'Lịch chu kỳ (nhỏ)' (2x2), sharing one renderer. Dart builds the day plan from CyclePrediction and sends it through the reminder channel to SharedPreferences 'cycle_widget'; the widget redraws on every push, at local midnight, on boot, package replace, time and time-zone change. The Đầy đủ / Kín đáo choice is shown on the Chu kỳ settings sheet even with notifications off, and applies to notifications and the widget.
+Test round 1 (emulator): content matches Chu kỳ and Hôm nay in 4 cases; Kín đáo hides fertility words; midnight, clock change and reboot redraw; late, stale, pregnancy and delete-all states; taps and gates; resize, font 1.5, system dark. P32-R1-01 (clock moved back across midnight showed the update message) fixed by trimming past days in memory only; not re-run on device.
+Not tested: Doze, other launchers, real device, release build, iOS (no widget).
+
 ## Known issues (pre-existing, backlog)
 - FlutterSecureStorage logs 'EncryptedSharedPreferences initialization failed' at app start on the emulator, then falls back. No user effect seen, but the Hive key depends on it, so check on a real device.
 - The period form accepts a period starting 2 days after the previous one. Found in Phase 24 QA, not fixed.
@@ -1422,3 +1437,4 @@ Details in `FEATURE_BRAINSTORM.md`. Do not start until the user activates a phas
 - Phase 25: `flutter analyze` 0 errors/0 warnings (16 pre-existing infos); `flutter test` 836/836; debug x64 APK OK; emulator QA on the final behaviour; no real phone.
 - Phase 30: `flutter analyze` 0 errors/0 warnings (16 pre-existing infos); `flutter test` 873/873; debug x64 APK OK; emulator QA 2 rounds.
 - Phase 31: `flutter analyze` 0 errors/0 warnings (16 pre-existing infos); `flutter test` 901/901; debug x64 APK OK; emulator QA 1 round.
+- Phase 32: `flutter analyze` 0 errors/0 warnings (16 pre-existing infos); `flutter test` 943/943; debug x64 APK OK; emulator QA 1 round.

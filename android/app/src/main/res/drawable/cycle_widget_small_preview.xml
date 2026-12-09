@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview before Android 12: today's mark of a sample day. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/cycle_widget_background" />
+            <corners android:radius="24dp" />
+            <size android:width="110dp" android:height="110dp" />
+        </shape>
+    </item>
+    <item
+        android:width="36dp"
+        android:height="18dp"
+        android:drawable="@drawable/cycle_mark_fertile"
+        android:gravity="center" />
+</layer-list>

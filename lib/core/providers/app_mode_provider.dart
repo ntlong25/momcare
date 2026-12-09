@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/app_constants.dart';
+import '../services/cycle_widget_service.dart';
 import '../services/fertility_reminder_service.dart';
 
 /// App mode enum
@@ -37,6 +38,8 @@ class AppModeNotifier extends StateNotifier<AppMode?> {
     );
     if (mode == AppMode.pregnancy) {
       await FertilityReminderService.onLeftPrePregnancy();
+    } else {
+      await CycleWidgetService.refresh();
     }
   }
 
@@ -58,6 +61,7 @@ class AppModeNotifier extends StateNotifier<AppMode?> {
     state = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppConstants.appModeKey);
+    await CycleWidgetService.clear();
   }
 }
 

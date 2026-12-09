@@ -11,6 +11,7 @@ import '../models/fertile_guidance.dart';
 import '../models/fertility_log_model.dart';
 import '../models/menstrual_cycle_model.dart';
 import 'cycle_prediction.dart';
+import 'cycle_widget_service.dart';
 import 'database_service.dart';
 import 'fertility_log_service.dart';
 import 'notification_service.dart';
@@ -206,7 +207,8 @@ class FertilityReminderService {
   static const String body = 'Xem lịch hôm nay';
   static const String payload = 'calendar';
 
-  @visibleForTesting
+  /// `MainActivity`'s reminder channel; the cycle widget's plan goes over it
+  /// too.
   static const MethodChannel channel = MethodChannel(
     'com.ntlong25.momcare/reminders',
   );
@@ -443,8 +445,11 @@ class FertilityReminderService {
   }
 
   /// Rebuilds everything from the stored data; on app start and after any
-  /// change to cycles, logs or settings. Never asks for permission.
+  /// change to cycles, logs or settings. Never asks for permission. The
+  /// home-screen widget's plan is rebuilt here too, whether or not the
+  /// notifications are on.
   static Future<void> reschedule({DateTime? now}) async {
+    await CycleWidgetService.refresh(now: now);
     await _cancelAll();
     final settings = load();
     if (!settings.anyEnabled || !await _isPrePregnancy()) return;
@@ -503,6 +508,8 @@ class FertilityReminderService {
   /// On switching to pregnancy: cancels the reminders and turns them off, so
   /// they never return later without the user asking again.
   static Future<void> onLeftPrePregnancy() async {
+    // The widget shows no cycle information in pregnancy mode.
+    await CycleWidgetService.clear();
     // Off means nothing is scheduled: turning off already cancelled it.
     final settings = load();
     if (!settings.anyEnabled) return;
@@ -510,8 +517,10 @@ class FertilityReminderService {
     await _save(settings.copyWith(windowEnabled: false, lhEnabled: false));
   }
 
-  /// On delete-all. The plugin's cancelAll does not reach the Android alarms.
+  /// On delete-all. The plugin's cancelAll does not reach the Android alarms,
+  /// nor the widget's stored plan.
   static Future<void> onDataDeleted() async {
+    await CycleWidgetService.clear();
     await _cancelAll();
   }
 

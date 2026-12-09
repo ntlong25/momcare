@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/app_constants.dart';
+import '../services/cycle_widget_service.dart';
 
 /// Whether the current disclaimer version has been accepted: null while
 /// loading. Only [AppConstants.disclaimerVersion] counts, so raising that
@@ -30,6 +33,8 @@ class DisclaimerConsentNotifier extends StateNotifier<bool?> {
       DateTime.now().toUtc().toIso8601String(),
     );
     state = true;
+    // The home-screen widget shows cycle information only after consent.
+    unawaited(CycleWidgetService.refresh());
   }
 
   /// In-memory half of "Xóa toàn bộ dữ liệu"; the caller removes the prefs.
