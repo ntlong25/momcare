@@ -6,4 +6,17 @@
     <!-- Home-screen widget: the brand pink and white of the launcher icon. -->
     <color name="quick_camera_widget_background">#C92A68</color>
     <color name="quick_camera_widget_foreground">#FFFFFF</color>
+    <!-- Cycle widgets: the app's light roles (values-night has the dark ones),
+         checked by test/cycle_widget_test.dart. Surface = the Chu kỳ calendar
+         card (surfaceContainerLow), text = onSurface / onSurfaceVariant, today
+         = primaryContainer / onPrimaryContainer as on the calendar, marks =
+         error / info / warning as on CycleMarker. -->
+    <color name="cycle_widget_background">#FFF4EC</color>
+    <color name="cycle_widget_on_background">#2B1A20</color>
+    <color name="cycle_widget_on_background_variant">#6B4F58</color>
+    <color name="cycle_widget_today">#F78FB3</color>
+    <color name="cycle_widget_on_today">#4F1730</color>
+    <color name="cycle_widget_period">#BA1A1A</color>
+    <color name="cycle_widget_fertile">#1F5FA8</color>
+    <color name="cycle_widget_ovulation">#7A5900</color>
 </resources>

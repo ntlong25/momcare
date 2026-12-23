@@ -39,20 +39,12 @@ class FertileTodayCard extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final (levelId, messageId, marker) = switch (level) {
-      FertilityLevel.low => ('level_low', 'message_low', null),
-      FertilityLevel.high => (
-        'level_high',
-        'message_high',
-        CycleMarkerKind.fertile,
-      ),
+    final (messageId, marker) = switch (level) {
+      FertilityLevel.low => ('message_low', null),
+      FertilityLevel.high => ('message_high', CycleMarkerKind.fertile),
       // Peak days are fertile days, not the estimated ovulation date: the
       // marker keeps the meaning it has on the calendar and legend.
-      FertilityLevel.peak => (
-        'level_peak',
-        'message_peak',
-        CycleMarkerKind.fertile,
-      ),
+      FertilityLevel.peak => ('message_peak', CycleMarkerKind.fertile),
     };
 
     return AppCard(
@@ -74,8 +66,7 @@ class FertileTodayCard extends StatelessWidget {
               ],
               Expanded(
                 child: Text(
-                  '${guidance.text(levelId)} '
-                  '${guidance.text('estimate_suffix')}',
+                  guidance.levelText(level),
                   key: const ValueKey('fertile-today-level'),
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,

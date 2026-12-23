@@ -2,4 +2,32 @@
 <resources>
     <string name="quick_camera_widget_label">Chụp ảnh</string>
     <string name="quick_camera_widget_description">Mở nhanh camera để chụp ảnh bụng bầu</string>
+    <!-- Cycle widgets. No fertility words here: the picker, a preview and an
+         empty widget stay discreet. -->
+    <string name="cycle_widget_large_label">Lịch chu kỳ</string>
+    <string name="cycle_widget_large_description">Ngày thứ mấy của chu kỳ và lịch 7 ngày</string>
+    <string name="cycle_widget_small_label">Lịch chu kỳ (nhỏ)</string>
+    <string name="cycle_widget_small_description">Ngày thứ mấy của chu kỳ hôm nay</string>
+    <!-- Pregnancy mode, consent not accepted, or after delete-all. -->
+    <string name="cycle_widget_brand">MomCare+</string>
+    <!-- Late, stale, past the precomputed days, or no cycles. -->
+    <string name="cycle_widget_update">Mở MomCare+ để cập nhật</string>
+    <string name="cycle_widget_preview_title">Ngày 12 của chu kỳ</string>
+    <!-- Monday first, as the Chu kỳ calendar. -->
+    <string name="cycle_widget_weekday_1">T2</string>
+    <string name="cycle_widget_weekday_2">T3</string>
+    <string name="cycle_widget_weekday_3">T4</string>
+    <string name="cycle_widget_weekday_4">T5</string>
+    <string name="cycle_widget_weekday_5">T6</string>
+    <string name="cycle_widget_weekday_6">T7</string>
+    <string name="cycle_widget_weekday_7">CN</string>
+    <string-array name="cycle_widget_weekdays">
+        <item>@string/cycle_widget_weekday_1</item>
+        <item>@string/cycle_widget_weekday_2</item>
+        <item>@string/cycle_widget_weekday_3</item>
+        <item>@string/cycle_widget_weekday_4</item>
+        <item>@string/cycle_widget_weekday_5</item>
+        <item>@string/cycle_widget_weekday_6</item>
+        <item>@string/cycle_widget_weekday_7</item>
+    </string-array>
 </resources>

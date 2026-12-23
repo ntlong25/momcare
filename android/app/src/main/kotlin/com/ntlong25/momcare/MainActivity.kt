@@ -65,6 +65,17 @@ class MainActivity : FlutterFragmentActivity() {
                         )
                         result.success(null)
                     }
+                    "setCycleWidget" -> {
+                        CycleWidgets.save(
+                            applicationContext,
+                            call.argument<String>("plan")!!,
+                        )
+                        result.success(null)
+                    }
+                    "clearCycleWidget" -> {
+                        CycleWidgets.clear(applicationContext)
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }

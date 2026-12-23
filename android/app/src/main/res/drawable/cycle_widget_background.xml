@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cycle widget surface: the Chu kỳ calendar card colour. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/cycle_widget_background" />
+    <corners android:radius="24dp" />
+</shape>

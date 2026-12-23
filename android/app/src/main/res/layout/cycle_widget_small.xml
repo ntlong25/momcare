@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cycle widget, about 2x2: today's level (Đầy đủ) or the cycle day (Kín
+     đáo), with today's Chu kỳ mark. See cycle_widget_large.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cycle_widget_background"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/cycle_widget_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoSizeMaxTextSize="18sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:maxLines="3"
+        android:text="@string/cycle_widget_brand"
+        android:textColor="@color/cycle_widget_on_background"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/cycle_widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Đầy đủ only: 'Khả năng thụ thai hôm nay'. -->
+        <TextView
+            android:id="@+id/cycle_widget_label"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="7sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/cycle_widget_on_background_variant"
+            android:visibility="gone" />
+
+        <!-- 'Cao (ước tính)', or 'Ngày 12 của chu kỳ' in Kín đáo. -->
+        <TextView
+            android:id="@+id/cycle_widget_value"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="20sp"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/cycle_widget_on_background"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/cycle_widget_mark"
+            android:layout_width="24dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="4dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:visibility="invisible" />
+    </LinearLayout>
+</FrameLayout>

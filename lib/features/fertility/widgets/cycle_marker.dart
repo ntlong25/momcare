@@ -2,20 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/services/cycle_marker_kind.dart';
 import '../../../core/theme/app_tokens.dart';
 
-/// What a day on the Chu kỳ calendar is marked as.
-///
-/// [logged] and [intimacy] are small corner marks for what the user wrote
-/// down; the others are the one mark under the day number.
-enum CycleMarkerKind {
-  period,
-  ovulation,
-  fertile,
-  predictedPeriod,
-  logged,
-  intimacy,
-}
+export '../../../core/services/cycle_marker_kind.dart';
 
 /// How a [CycleMarkerKind] is drawn. Each kind has its own shape so the
 /// markers can be told apart without relying on colour (colour-vision
@@ -49,37 +39,37 @@ class CycleMarkerSpec {
         kind: kind,
         shape: CycleMarkerShape.filledDot,
         color: scheme.error,
-        label: 'Kỳ kinh',
+        label: kind.label,
       ),
       CycleMarkerKind.ovulation => CycleMarkerSpec(
         kind: kind,
         shape: CycleMarkerShape.star,
         color: semantic.warning,
-        label: 'Rụng trứng',
+        label: kind.label,
       ),
       CycleMarkerKind.fertile => CycleMarkerSpec(
         kind: kind,
         shape: CycleMarkerShape.band,
         color: semantic.info,
-        label: 'Dễ thụ thai',
+        label: kind.label,
       ),
       CycleMarkerKind.predictedPeriod => CycleMarkerSpec(
         kind: kind,
         shape: CycleMarkerShape.dashedRing,
         color: scheme.error,
-        label: 'Kỳ kinh dự kiến',
+        label: kind.label,
       ),
       CycleMarkerKind.logged => CycleMarkerSpec(
         kind: kind,
         shape: CycleMarkerShape.square,
         color: semantic.success,
-        label: 'Đã ghi',
+        label: kind.label,
       ),
       CycleMarkerKind.intimacy => CycleMarkerSpec(
         kind: kind,
         shape: CycleMarkerShape.ring,
         color: scheme.onSurface,
-        label: 'Ngày gần gũi',
+        label: kind.label,
       ),
     };
   }

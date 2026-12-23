@@ -100,6 +100,17 @@ class FertileGuidance {
   /// Text of [id]; empty when the pack is missing.
   String text(String id) => _texts[id] ?? '';
 
+  /// "Cao (ước tính)": the level as the Hôm nay card and the home-screen
+  /// widget show it.
+  String levelText(FertilityLevel level) {
+    final name = text(switch (level) {
+      FertilityLevel.low => 'level_low',
+      FertilityLevel.high => 'level_high',
+      FertilityLevel.peak => 'level_peak',
+    });
+    return '$name ${text('estimate_suffix')}';
+  }
+
   /// "Độ tin cậy: Thấp" line of [prediction].
   String confidenceLine(CyclePrediction prediction) {
     final level = text(switch (prediction.confidence) {

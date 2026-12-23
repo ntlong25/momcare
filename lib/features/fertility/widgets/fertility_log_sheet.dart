@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/data/content_pack_service.dart';
 import '../../../core/models/fertile_guidance.dart';
 import '../../../core/models/fertility_log_model.dart';
+import '../../../core/services/cycle_widget_service.dart';
 import '../../../core/services/fertility_log_service.dart';
 import '../../../core/services/fertility_reminder_service.dart';
 import '../../../core/theme/app_tokens.dart';
@@ -380,35 +381,6 @@ class _FertilitySettingsSheetState extends State<FertilitySettingsSheet> {
             value: _reminders.lhEnabled,
             onChanged: (value) => _apply(_reminders.copyWith(lhEnabled: value)),
           ),
-          if (_reminders.windowEnabled) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              guidance.text('style_label'),
-              style: theme.textTheme.bodyLarge,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final style in FertilityNotificationStyle.values)
-                  ChoiceChip(
-                    key: ValueKey('fertility-style-${style.name}'),
-                    label: Text(
-                      guidance.text(switch (style) {
-                        FertilityNotificationStyle.discreet => 'style_discreet',
-                        FertilityNotificationStyle.full => 'style_full',
-                      }),
-                    ),
-                    selected: _reminders.style == style,
-                    onSelected: (selected) {
-                      if (selected) _apply(_reminders.copyWith(style: style));
-                    },
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(guidance.text('style_note'), style: muted),
-          ],
           if (_reminders.anyEnabled)
             ListTile(
               key: const ValueKey('fertility-setting-reminder-time'),
@@ -433,6 +405,48 @@ class _FertilitySettingsSheetState extends State<FertilitySettingsSheet> {
               ),
             ),
           Text(guidance.text('reminder_note'), style: muted),
+          // A privacy control of the notifications and the home-screen
+          // widget, so it shows even while the notifications are off.
+          const Divider(),
+          Text(
+            guidance.text('style_label'),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            CycleWidgetService.styleScope,
+            key: const ValueKey('fertility-style-scope'),
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              for (final style in FertilityNotificationStyle.values)
+                ChoiceChip(
+                  key: ValueKey('fertility-style-${style.name}'),
+                  label: Text(
+                    guidance.text(switch (style) {
+                      FertilityNotificationStyle.discreet => 'style_discreet',
+                      FertilityNotificationStyle.full => 'style_full',
+                    }),
+                  ),
+                  selected: _reminders.style == style,
+                  onSelected: (selected) {
+                    if (selected) _apply(_reminders.copyWith(style: style));
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(guidance.text('style_note'), style: muted),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            CycleWidgetService.styleWidgetNote,
+            key: const ValueKey('fertility-style-widget-note'),
+            style: muted,
+          ),
         ],
       ),
     );

@@ -72,13 +72,40 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/quick_camera_widget_info" />
         </receiver>
-        <!-- Fertile-day notifications: lock-screen public version, survive a reboot -->
+        <!-- Cycle widgets: today's entry of a plan the app precomputes. A tap
+             opens Chu kỳ through the notification-tap path and its gates. -->
+        <receiver
+            android:name=".CycleWidgetLarge"
+            android:exported="false"
+            android:label="@string/cycle_widget_large_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cycle_widget_large_info" />
+        </receiver>
+        <receiver
+            android:name=".CycleWidgetSmall"
+            android:exported="false"
+            android:label="@string/cycle_widget_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cycle_widget_small_info" />
+        </receiver>
+        <!-- Fertile-day notifications: lock-screen public version, survive a
+             reboot. Also redraws the cycle widgets on a new day or clock. -->
         <receiver
             android:exported="false"
             android:name=".CalendarReminderReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
             </intent-filter>
         </receiver>
         <!-- flutter_local_notifications: scheduled notifications + reboot rescheduling -->

@@ -2,4 +2,13 @@
 <resources>
     <!-- Launch/splash background = dark theme surface, so dark mode has no white flash. -->
     <color name="launch_background">#1F1518</color>
+    <!-- Cycle widgets: the app's dark roles, see values/colors.xml. -->
+    <color name="cycle_widget_background">#2C2024</color>
+    <color name="cycle_widget_on_background">#F3E3E8</color>
+    <color name="cycle_widget_on_background_variant">#D4C0C6</color>
+    <color name="cycle_widget_today">#7A2A50</color>
+    <color name="cycle_widget_on_today">#FFE3EC</color>
+    <color name="cycle_widget_period">#FFB4AB</color>
+    <color name="cycle_widget_fertile">#A8C8FF</color>
+    <color name="cycle_widget_ovulation">#F2BF48</color>
 </resources>
