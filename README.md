@@ -117,12 +117,14 @@ node content_source/build/export_review.js             # xuất hồ sơ cho bá
 Sửa trong `lib/core/constants/app_constants.dart`:
 
 ```dart
-static const String privacyPolicyUrl = 'https://.../privacy-policy';
+static const String privacyPolicyUrl = 'https://ntlong25.github.io/momcare/privacy-policy.html';
 static const String medicalDisclaimerUrl = 'https://.../medical-disclaimer';
 static const String supportEmail = '...'; // đổi cả trong docs/privacy-policy.html
 ```
 
-Khi link còn là `example.com`, nút "Mở trên website" bị ẩn và app chỉ hiện nội dung trong app. Google Play bắt buộc phải có link chính sách thật.
+Link chính sách đã đăng. Link tuyên bố miễn trừ vẫn là `example.com`, nên nút "Mở trên website" của màn đó bị ẩn và app chỉ hiện nội dung trong app; Google Play không bắt buộc link này.
+
+Khi sửa chính sách, sửa cả màn hình trong app và `docs/privacy-policy.html`; test sẽ báo nếu hai bản lệch nhau.
 
 Hằng số `disclaimerVersion` trong cùng file dùng để hỏi lại người dùng: tăng nó lên khi nội dung miễn trừ thay đổi, app sẽ hiện lại màn đồng ý.
 
@@ -185,7 +187,7 @@ flutter build ipa --release
 Bản iOS chưa từng được build. Lần đầu nên kiểm tra kỹ quyền camera, ảnh và Apple Health trong `ios/Runner/Info.plist`.
 
 ### Trước khi nộp store
-1. **Link chính sách:** đăng `docs/privacy-policy.html` lên web (ví dụ GitHub Pages), rồi thay link `example.com` trong `app_constants.dart`.
+1. **Link chính sách:** dùng https://ntlong25.github.io/momcare/privacy-policy.html cho store. Trang này được GitHub Pages đăng từ `docs/privacy-policy.html` trên `main`.
 2. **Nội dung y khoa:** bác sĩ duyệt xong, ít nhất là các bài dấu hiệu nguy hiểm, lịch khám và phần canh ngày thụ thai.
 3. **Checklist:** làm theo `RELEASE_QA_CHECKLIST.md` và `STORE_METADATA_CHECKLIST.md`. Nhớ khai báo thêm camera, ảnh, nhật ký que thử/ngày gần gũi, thông báo và widget.
 4. **Kiểm thử thật:** chạy thử bản release trên điện thoại thật.

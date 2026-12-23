@@ -3,11 +3,11 @@ class AppConstants {
   static const String appName = 'MomCare+';
   static const String appVersion = '1.0.0';
 
-  // Legal pages. Still placeholders: while a URL is empty or on example.com
-  // the "Mở ... trên website" button stays hidden (see [isPublishedUrl]).
+  // Legal pages. The privacy policy is docs/privacy-policy.html on GitHub
+  // Pages. While a URL is empty or on example.com (the disclaimer still is) the "Mở ... trên website" button stays hidden (see [isPublishedUrl]).
   // Setting the real URL here brings the button back.
   static const String privacyPolicyUrl =
-      'https://example.com/momcare/privacy-policy';
+      'https://ntlong25.github.io/momcare/privacy-policy.html';
   static const String medicalDisclaimerUrl =
       'https://example.com/momcare/medical-disclaimer';
 
