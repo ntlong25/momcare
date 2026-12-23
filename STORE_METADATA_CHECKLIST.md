@@ -72,7 +72,7 @@ Use this checklist to keep Google Play and App Store metadata aligned with the a
 - [ ] Screenshots include Privacy/Disclaimer/References or emergency guidance if store review needs health context.
 
 ## Before Submit
-- [ ] Replace placeholder Privacy Policy URL in app constants with public URL.
+- [x] Privacy Policy URL in app constants: https://ntlong25.github.io/momcare/privacy-policy.html
 - [ ] Replace placeholder Medical Disclaimer URL in app constants with public URL if published separately.
 - [ ] Verify public URLs match store metadata URLs.
 - [ ] Verify support email and developer name are final.

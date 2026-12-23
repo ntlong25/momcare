@@ -1341,7 +1341,9 @@ Status: Completed (2026-12-24). 33.1 and 33.2 checked on the emulator, the rest 
 - 33.5 Release signing reads android/key.properties; READ_EXTERNAL_STORAGE removed; store checklist, README and privacy text corrected; docs/privacy-policy.html ready to publish.
 - 33.6 Content note says 'Thông tin tham khảo, chưa được bác sĩ thẩm định'. reviewStatus stays draft: only a doctor can approve it.
 
-Open for the owner: upload key, contact email and public policy URL, doctor review, week images, real phone test. iOS has no HealthKit entitlement and was never built.
+The privacy policy is live at https://ntlong25.github.io/momcare/privacy-policy.html (GitHub Pages, main /docs) and linked in the app.
+
+Open for the owner: upload key, doctor review, week images, real phone test. iOS has no HealthKit entitlement and was never built.
 
 ## Known issues (pre-existing, backlog)
 - FlutterSecureStorage logs 'EncryptedSharedPreferences initialization failed' at app start on the emulator, then falls back. No user effect seen, but the Hive key depends on it, so check on a real device.
