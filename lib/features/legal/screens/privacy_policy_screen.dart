@@ -61,6 +61,15 @@ class PrivacyPolicyScreen extends StatelessWidget {
             body:
                 'Bạn có thể quản lý dữ liệu ngay trong ứng dụng. Khi chọn xóa toàn bộ dữ liệu, thông tin đã lưu trên thiết bị này sẽ bị xóa và ứng dụng trở về trạng thái ban đầu.',
           ),
+          const _PolicySection(
+            title: '7. Dữ liệu từ Health Connect',
+            body:
+                'Khi bạn cho phép, MomCare+ chỉ đọc dữ liệu kỳ kinh từ Health Connect để điền vào lịch chu kỳ. Ứng dụng không ghi dữ liệu vào Health Connect, không chia sẻ và không dùng dữ liệu này cho quảng cáo. Bạn có thể thu hồi quyền bất cứ lúc nào trong Health Connect.',
+          ),
+          const _PolicySection(
+            title: '8. Liên hệ',
+            body: 'Câu hỏi về chính sách này: ${AppConstants.supportEmail}',
+          ),
           LegalWebsiteLink(
             url: websiteUrl,
             label: 'Mở chính sách trên website',

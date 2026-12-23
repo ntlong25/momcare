@@ -166,4 +166,26 @@ void main() {
       contains('key.properties'),
     );
   });
+
+  test('published privacy page matches the in-app policy', () {
+    final page = File('docs/privacy-policy.html').readAsStringSync();
+    final screen = File(
+      'lib/features/legal/screens/privacy_policy_screen.dart',
+    ).readAsStringSync();
+    expect(page, contains('mailto:${AppConstants.supportEmail}'));
+    expect(page, isNot(contains('ĐIỀN')));
+
+    // Titles and every body literal of the screen are on the page.
+    final sections = RegExp(
+      r"title: '([^']+)',\s*body:\s*((?:'[^']*'\s*)+)",
+    ).allMatches(screen).toList();
+    expect(sections, hasLength(8));
+    for (final section in sections) {
+      expect(page, contains(section[1]!));
+      for (final part in RegExp("'([^']*)'").allMatches(section[2]!)) {
+        if (part[1]!.contains(r'${')) continue;
+        expect(page, contains(part[1]!));
+      }
+    }
+  });
 }
