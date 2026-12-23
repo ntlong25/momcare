@@ -10,9 +10,8 @@ import 'core/services/database_service.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/encryption_service.dart';
 import 'core/services/health_service.dart';
-import 'core/services/maternal_habit_service.dart';
+import 'core/services/pregnancy_reminders.dart';
 import 'core/services/appointment_reminder_service.dart';
-import 'core/services/thai_giao_reminder_service.dart';
 import 'core/services/fertility_reminder_service.dart';
 import 'core/services/cycle_widget_service.dart';
 import 'core/utils/app_logger.dart';
@@ -78,9 +77,8 @@ void main() async {
 
 Future<void> _rescheduleReminders() async {
   try {
-    await MaternalHabitService.rescheduleEnabledReminders();
+    await PregnancyReminders.sync();
     await AppointmentReminderService.rescheduleAll();
-    await ThaiGiaoReminderService.rescheduleIfEnabled();
     // Also rebuilds the home-screen widget's plan.
     await FertilityReminderService.reschedule();
     FertilityReminderService.startWatching();

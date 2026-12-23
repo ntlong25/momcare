@@ -84,6 +84,11 @@ class _FakeBackend implements ReminderBackend {
   Set<(String, String)> get texts => {for (final n in sent) (n.title, n.body)};
   final List<int> cancelled = [];
 
+  bool alreadyAllowed = false;
+
+  @override
+  Future<bool> isAllowed() async => alreadyAllowed;
+
   @override
   Future<bool> requestPermission() async {
     permissionRequests++;
@@ -969,6 +974,21 @@ void main() {
     });
 
     group('automatic permission request', () {
+      test('already allowed: nothing is turned on without a yes', () async {
+        backend.alreadyAllowed = true;
+        await FertilityReminderService.askOnce();
+        expect(FertilityReminderService.load().windowEnabled, isFalse);
+        expect(backend.permissionRequests, 0);
+        expect(FertilityReminderService.permissionAsked, isTrue);
+      });
+
+      test('already allowed: the in-app question decides', () async {
+        backend.alreadyAllowed = true;
+        await FertilityReminderService.askOnce(confirm: () async => true);
+        expect(FertilityReminderService.load().windowEnabled, isTrue);
+        expect(backend.permissionRequests, 0);
+      });
+
       test('asks once; granted turns fertile notifications on', () async {
         await seedCycles();
         await FertilityReminderService.askOnce(now: DateTime(2026, 3, 27, 10));
@@ -2095,7 +2115,9 @@ void main() {
       expect(
         find.descendant(
           of: card,
-          matching: find.text('Nội dung đang chờ bác sĩ duyệt'),
+          matching: find.text(
+            'Thông tin tham khảo, chưa được bác sĩ thẩm định',
+          ),
         ),
         findsOneWidget,
       );
@@ -2244,7 +2266,9 @@ void main() {
           for (final text in tester.widgetList<Text>(texts)) {
             if (skip.contains(text)) continue;
             final data = text.data ?? '';
-            if (data == 'Nội dung đang chờ bác sĩ duyệt') continue;
+            if (data == 'Thông tin tham khảo, chưa được bác sĩ thẩm định') {
+              continue;
+            }
             final effective = DefaultTextStyle.of(
               tester.element(find.byWidget(text)),
             ).style.merge(text.style);

@@ -410,7 +410,10 @@ void main() {
         expect(inCard('Độ tin cậy: Trung bình'), findsOneWidget);
         expect(inCard(guidance.text('frequency')), findsOneWidget);
         expect(inCard(guidance.text('not_contraception')), findsOneWidget);
-        expect(inCard('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+        expect(
+          inCard('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+          findsOneWidget,
+        );
       });
     }
 
@@ -514,7 +517,9 @@ void main() {
           find.descendant(of: find.byKey(cardKey), matching: find.byType(Text)),
         )) {
           final color = text.style?.color ?? scheme.onSurface;
-          if (text.data == 'Nội dung đang chờ bác sĩ duyệt') continue;
+          if (text.data == 'Thông tin tham khảo, chưa được bác sĩ thẩm định') {
+            continue;
+          }
           expect(
             _contrast(color, background),
             greaterThanOrEqualTo(4.5),
@@ -695,7 +700,10 @@ void main() {
         );
         expect(find.textContaining('không dùng để tránh thai'), findsOneWidget);
         // Dự đoán, the signals card and the doctor card are all draft.
-        expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsNWidgets(3));
+        expect(
+          find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+          findsNWidgets(3),
+        );
       });
     });
   });

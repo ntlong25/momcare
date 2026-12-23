@@ -122,7 +122,7 @@ class _PregnancySetupScreenState extends ConsumerState<PregnancySetupScreen> {
                     hintText: 'Nhập cân nặng của bạn',
                     prefixIcon: const Icon(Icons.monitor_weight),
                     helperText:
-                        'Khoảng: ${HealthValidators.minWeight}-${HealthValidators.maxWeight} kg',
+                        'Khoảng: ${HealthValidators.formatNumber(HealthValidators.minWeight)}-${HealthValidators.formatNumber(HealthValidators.maxWeight)} kg',
                   ),
                   validator: HealthValidators.validateWeight,
                 ),
@@ -137,7 +137,7 @@ class _PregnancySetupScreenState extends ConsumerState<PregnancySetupScreen> {
                     hintText: 'Nhập chiều cao của bạn',
                     prefixIcon: const Icon(Icons.height),
                     helperText:
-                        'Khoảng: ${HealthValidators.minHeight}-${HealthValidators.maxHeight} cm',
+                        'Khoảng: ${HealthValidators.formatNumber(HealthValidators.minHeight)}-${HealthValidators.formatNumber(HealthValidators.maxHeight)} cm',
                   ),
                   validator: HealthValidators.validateHeight,
                 ),
@@ -170,7 +170,7 @@ class _PregnancySetupScreenState extends ConsumerState<PregnancySetupScreen> {
                 const SizedBox(height: 32),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
+                  child: FilledButton(
                     onPressed: _savePregnancy,
                     child: const Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),

@@ -377,7 +377,10 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsOneWidget,
+      );
       expect(find.text('Gọi 115'), findsOneWidget);
       expect(find.text('Thêm vào lịch hẹn'), findsWidgets);
 

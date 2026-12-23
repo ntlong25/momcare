@@ -1331,9 +1331,21 @@ Results: two providers, 'Lịch chu kỳ' (4x2) and 'Lịch chu kỳ (nhỏ)' (2
 Test round 1 (emulator): content matches Chu kỳ and Hôm nay in 4 cases; Kín đáo hides fertility words; midnight, clock change and reboot redraw; late, stale, pregnancy and delete-all states; taps and gates; resize, font 1.5, system dark. P32-R1-01 (clock moved back across midnight showed the update message) fixed by trimming past days in memory only; not re-run on device.
 Not tested: Doze, other launchers, real device, release build, iOS (no widget).
 
+## Phase 33: Release Preparation
+Status: Completed (2026-12-24). 33.1 and 33.2 checked on the emulator, the rest by tests. Fixes from the release walkthrough of 2026-12-07.
+
+- 33.1 Thai giáo and habit reminders are cancelled in pre-pregnancy mode, on switch and on app start; settings are kept (REL-03).
+- 33.2 Fertile notifications are never turned on without a yes: when notifications were already allowed, an in-app question replaces the missing system dialog (REL-02).
+- 33.3 Appointments: past times refused, past suggestions move to tomorrow 8:00, reminder text names the time, and the form says a reminder may be up to an hour late (REL-04, REL-05).
+- 33.4 One progress figure on Hôm nay; height editable; Vietnamese number format; filled 'Tiếp tục'; no 'Bầu ăn được không?' in pre-pregnancy Cẩm nang; confirm when periods are under 15 days apart.
+- 33.5 Release signing reads android/key.properties; READ_EXTERNAL_STORAGE removed; store checklist, README and privacy text corrected; docs/privacy-policy.html ready to publish.
+- 33.6 Content note says 'Thông tin tham khảo, chưa được bác sĩ thẩm định'. reviewStatus stays draft: only a doctor can approve it.
+
+Open for the owner: upload key, contact email and public policy URL, doctor review, week images, real phone test. iOS has no HealthKit entitlement and was never built.
+
 ## Known issues (pre-existing, backlog)
 - FlutterSecureStorage logs 'EncryptedSharedPreferences initialization failed' at app start on the emulator, then falls back. No user effect seen, but the Hive key depends on it, so check on a real device.
-- The period form accepts a period starting 2 days after the previous one. Found in Phase 24 QA, not fixed.
+- Resolved in Phase 33: the period form accepted a period starting 2 days after the previous one.
 - Resolved in Phase 23: Chu kỳ calendar shows an English month header ('October 2026'), format button ('2 weeks') and weekday names; needs a Vietnamese locale/format labels. Found in Phase 14 test round 1 (P14-R1-04).
 - `FlutterSecureStorage: Could not decrypt key` is logged at each launch (library startup check); data is unaffected. Found in Phase 14 test round 1.
 - The old Tuần thai header rows (`tracking_screen.dart` ~164/210) and `weight_gain_chart.dart:79` overflow with Flutter's wide test font at 390px logical width; this was not seen on device at 1080x2400. Found in the Phase 14 dev round.

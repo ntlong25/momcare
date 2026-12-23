@@ -55,7 +55,8 @@ class GuidesScreen extends ConsumerWidget {
     final ticked = ref.watch(guideChecklistProvider);
     final grouped = groupForStage(guides ?? ContentPackService.guides, stage);
     final pack = foodPack ?? ContentPackService.foodPack;
-    final foodCard = pack.isEmpty
+    // "Bầu ăn được không?" is about being pregnant.
+    final foodCard = pack.isEmpty || stage == GuideStage.pre
         ? null
         : _FoodLookupEntryCard(pack: pack, count: pack.items.length);
 

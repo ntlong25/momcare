@@ -21,7 +21,7 @@ class DraftContentNote extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              'Nội dung đang chờ bác sĩ duyệt',
+              'Thông tin tham khảo, chưa được bác sĩ thẩm định',
               style: TextStyle(color: semantic.onWarningContainer),
             ),
           ),

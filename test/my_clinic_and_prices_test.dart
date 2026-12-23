@@ -360,7 +360,11 @@ void main() {
       expect(
         bannerY,
         lessThan(
-          tester.getTopLeft(find.text('Nội dung đang chờ bác sĩ duyệt')).dy,
+          tester
+              .getTopLeft(
+                find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+              )
+              .dy,
         ),
       );
       expect(

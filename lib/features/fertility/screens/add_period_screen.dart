@@ -82,6 +82,54 @@ class _AddPeriodScreenState extends State<AddPeriodScreen> {
     super.dispose();
   }
 
+  /// Closer starts are more likely a typo than a cycle, and skew predictions.
+  static const int _minDaysBetweenPeriods = 15;
+
+  /// Days between the chosen start and the nearest other recorded start.
+  int? _daysToNearestPeriod() {
+    final start = DateTime.utc(
+      _startDate!.year,
+      _startDate!.month,
+      _startDate!.day,
+    );
+    int? nearest;
+    for (final c in DatabaseService.getAllMenstrualCycles()) {
+      if (c.id == widget.cycle?.id) continue;
+      final other = DateTime.utc(
+        c.startDate.year,
+        c.startDate.month,
+        c.startDate.day,
+      );
+      final days = start.difference(other).inDays.abs();
+      if (nearest == null || days < nearest) nearest = days;
+    }
+    return nearest;
+  }
+
+  Future<bool> _confirmClosePeriod(int days) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Hai kỳ kinh rất gần nhau'),
+        content: Text(
+          'Kỳ này chỉ cách một kỳ đã ghi $days ngày. '
+          'Nếu nhập nhầm, dự đoán chu kỳ sẽ bị sai lệch.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Xem lại'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Vẫn lưu'),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
   Future<void> _savePeriod() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -105,6 +153,11 @@ class _AddPeriodScreenState extends State<AddPeriodScreen> {
         const SnackBar(content: Text('Đã có kỳ kinh bắt đầu vào ngày này')),
       );
       return;
+    }
+
+    final gap = _daysToNearestPeriod();
+    if (gap != null && gap < _minDaysBetweenPeriods) {
+      if (!await _confirmClosePeriod(gap) || !mounted) return;
     }
 
     // Calculate period length if end date is selected

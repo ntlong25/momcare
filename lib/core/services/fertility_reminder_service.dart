@@ -147,6 +147,8 @@ class ReminderNotification {
 
 /// What the reminders need from the platform; replaced in tests.
 abstract class ReminderBackend {
+  /// Whether notifications are already allowed, without asking.
+  Future<bool> isAllowed();
   Future<bool> requestPermission();
   Future<void> schedule(ReminderNotification notification);
   Future<void> cancel(int id);
@@ -156,6 +158,9 @@ abstract class ReminderBackend {
 /// public version; the plugin cannot.
 class _AndroidBackend implements ReminderBackend {
   const _AndroidBackend();
+
+  @override
+  Future<bool> isAllowed() => NotificationService.notificationsAllowed();
 
   @override
   Future<bool> requestPermission() => NotificationService.requestPermissions();
@@ -176,6 +181,9 @@ class _AndroidBackend implements ReminderBackend {
 /// the text and the system preview setting decides the lock screen.
 class _PluginBackend implements ReminderBackend {
   const _PluginBackend();
+
+  @override
+  Future<bool> isAllowed() => NotificationService.notificationsAllowed();
 
   @override
   Future<bool> requestPermission() => NotificationService.requestPermissions();
@@ -535,10 +543,19 @@ class FertilityReminderService {
   /// permission once and, when granted, turns the fertile-day notifications
   /// on with the platform default style. Never asks again by itself; a denial
   /// leaves them off, to be enabled on Chu kỳ.
-  static Future<void> askOnce({DateTime? now}) =>
-      _asking ??= _askOnce(now).whenComplete(() => _asking = null);
+  ///
+  /// When notifications are already allowed (e.g. for appointments) the system
+  /// shows no dialog, so [confirm] asks instead: permission given for another
+  /// purpose is not consent to this one.
+  static Future<void> askOnce({
+    DateTime? now,
+    Future<bool> Function()? confirm,
+  }) => _asking ??= _askOnce(now, confirm).whenComplete(() => _asking = null);
 
-  static Future<void> _askOnce(DateTime? now) async {
+  static Future<void> _askOnce(
+    DateTime? now,
+    Future<bool> Function()? confirm,
+  ) async {
     if (!_prefsOpen || permissionAsked) return;
     if (!await _isPrePregnancy()) return;
     // Remembered first, so an interrupted request is not repeated.
@@ -546,7 +563,9 @@ class FertilityReminderService {
     if (load().anyEnabled) return;
     bool allowed;
     try {
-      allowed = await backend.requestPermission();
+      allowed = await backend.isAllowed()
+          ? await confirm?.call() ?? false
+          : await backend.requestPermission();
     } catch (_) {
       allowed = false;
     }

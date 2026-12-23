@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/app_constants.dart';
 import '../services/cycle_widget_service.dart';
 import '../services/fertility_reminder_service.dart';
+import '../services/pregnancy_reminders.dart';
 
 /// App mode enum
 enum AppMode {
@@ -40,6 +41,11 @@ class AppModeNotifier extends StateNotifier<AppMode?> {
       await FertilityReminderService.onLeftPrePregnancy();
     } else {
       await CycleWidgetService.refresh();
+    }
+    try {
+      await PregnancyReminders.sync();
+    } catch (_) {
+      // Notification plugin unavailable; app start syncs again.
     }
   }
 

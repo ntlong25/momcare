@@ -27,7 +27,7 @@ void main() {
   });
 
   testWidgets('a real URL brings the website buttons back', (tester) async {
-    tester.view.physicalSize = const Size(1200, 6000);
+    tester.view.physicalSize = const Size(1200, 9000);
     addTearDown(tester.view.resetPhysicalSize);
     const url = 'https://momcare.vn/legal';
 

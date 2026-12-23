@@ -156,7 +156,7 @@ class NextMilestoneCard extends ConsumerWidget {
             if ((next != null && checkups!.isDraft) ||
                 (vaccinesDue > 0 && vaccination!.isDraft))
               Text(
-                'Lịch tham khảo, đang chờ bác sĩ duyệt. '
+                'Lịch tham khảo, chưa được bác sĩ thẩm định. '
                 'Hãy theo lịch hẹn của bác sĩ.',
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),

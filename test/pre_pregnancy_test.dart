@@ -338,7 +338,10 @@ void main() {
         find.byKey(const ValueKey('pre-readiness-row-preg')),
         findsNothing,
       );
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
 
       await container

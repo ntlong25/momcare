@@ -8,7 +8,7 @@ MomCare+ là ứng dụng Flutter cho người dùng Việt Nam theo dõi thai k
 - nhật ký ảnh bụng bầu
 - bộ đếm cử động thai và cơn co
 
-Ứng dụng chạy offline: mọi dữ liệu nằm trên máy, được mã hóa, không có tài khoản, server, analytics hay quảng cáo. Nội dung sức khỏe chỉ để tham khảo và vẫn đang chờ bác sĩ duyệt.
+Ứng dụng chạy offline: mọi dữ liệu nằm trên máy, không có tài khoản, server, analytics hay quảng cáo. Nội dung sức khỏe chỉ để tham khảo và chưa được bác sĩ thẩm định.
 
 ## 1. Yêu cầu môi trường
 
@@ -107,7 +107,7 @@ dart run content_source/validate.dart                  # kiểm tra định dạ
 node content_source/build/export_review.js             # xuất hồ sơ cho bác sĩ duyệt
 ```
 
-- **Trạng thái duyệt:** mọi nội dung đang có `reviewStatus: draft_requires_medical_review`, nên app hiện ghi chú "đang chờ bác sĩ duyệt". Chỉ đổi thành `approved` khi đã có bác sĩ duyệt.
+- **Trạng thái duyệt:** mọi nội dung đang có `reviewStatus: draft_requires_medical_review`, nên app hiện ghi chú "Thông tin tham khảo, chưa được bác sĩ thẩm định". Chỉ đổi thành `approved` khi đã có bác sĩ duyệt.
 - **Hồ sơ duyệt:** nằm ở `content_source/review/` (file CSV mở bằng Excel). Điểm cần bác sĩ ưu tiên xem nằm trong `content_source/CONTENT_NOTES.md`.
 - **Ảnh tuần thai:** khi có ảnh, đặt vào `assets/images/weeks/week_XX.webp`. Khi chưa có, app hiện hình thay thế. Prompt tạo ảnh nằm trong `content_source/image_prompts.md`.
 
@@ -126,7 +126,9 @@ Khi link còn là `example.com`, nút "Mở trên website" bị ẩn và app ch�
 Hằng số `disclaimerVersion` trong cùng file dùng để hỏi lại người dùng: tăng nó lên khi nội dung miễn trừ thay đổi, app sẽ hiện lại màn đồng ý.
 
 ### Mã hóa dữ liệu
-Dữ liệu Hive được mã hóa AES. Khóa tự tạo lần đầu và lưu trong Keystore (Android) hoặc Keychain (iOS) qua `flutter_secure_storage`, không cần cấu hình. Android đặt `allowBackup="false"`, nên dữ liệu không được sao lưu lên Google và không tự chuyển sang máy mới.
+Dữ liệu trong Hive (thai kỳ, nhật ký sức khỏe, chu kỳ, que thử, lịch hẹn) được mã hóa AES. Các dữ liệu sau **không** được mã hóa, chỉ nằm trong vùng riêng của app: ảnh bụng bầu, lịch sử đếm cử động thai và cơn co, nơi khám, thói quen, lịch thông báo và dữ liệu của widget. Vì vậy không mô tả là "mọi dữ liệu đều được mã hóa" trên store.
+
+Khóa tự tạo lần đầu và lưu trong Keystore (Android) hoặc Keychain (iOS) qua `flutter_secure_storage`, không cần cấu hình. Android đặt `allowBackup="false"`, nên dữ liệu không được sao lưu lên Google và không tự chuyển sang máy mới.
 
 ### Quyền và tính năng native (Android)
 
@@ -162,35 +164,9 @@ keyAlias=upload
 storeFile=C:/duong-dan/momcare-upload.jks
 ```
 
-**Bước 3. Cấu hình ký app.** Hiện `android/app/build.gradle.kts` đang ký bản release bằng khóa debug. Google Play từ chối các bản như vậy, nên cần thay bằng đoạn sau:
+Có file này, bản release tự ký bằng khóa upload. Không có, bản release ký bằng khóa debug và Gradle in cảnh báo; Google Play từ chối bản như vậy.
 
-```kotlin
-import java.util.Properties
-import java.io.FileInputStream
-
-val keystoreProperties = Properties().apply {
-    val file = rootProject.file("key.properties")
-    if (file.exists()) load(FileInputStream(file))
-}
-
-android {
-    signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String?
-            keyPassword = keystoreProperties["keyPassword"] as String?
-            storeFile = (keystoreProperties["storeFile"] as String?)?.let { file(it) }
-            storePassword = keystoreProperties["storePassword"] as String?
-        }
-    }
-    buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("release")
-        }
-    }
-}
-```
-
-**Bước 4. Build:**
+**Bước 3. Build:**
 
 ```bash
 flutter build appbundle --release     # file nộp Google Play: build/app/outputs/bundle/release/app-release.aab
@@ -208,7 +184,7 @@ flutter build ipa --release
 Bản iOS chưa từng được build. Lần đầu nên kiểm tra kỹ quyền camera, ảnh và Apple Health trong `ios/Runner/Info.plist`.
 
 ### Trước khi nộp store
-1. **Link chính sách:** thay link `example.com` bằng link thật, và thêm email hỗ trợ.
+1. **Link chính sách:** đăng `docs/privacy-policy.html` lên web (ví dụ GitHub Pages) sau khi điền email liên hệ, rồi thay link `example.com` trong `app_constants.dart`.
 2. **Nội dung y khoa:** bác sĩ duyệt xong, ít nhất là các bài dấu hiệu nguy hiểm, lịch khám và phần canh ngày thụ thai.
 3. **Checklist:** làm theo `RELEASE_QA_CHECKLIST.md` và `STORE_METADATA_CHECKLIST.md`. Nhớ khai báo thêm camera, ảnh, nhật ký que thử/ngày gần gũi, thông báo và widget.
 4. **Kiểm thử thật:** chạy thử bản release trên điện thoại thật.

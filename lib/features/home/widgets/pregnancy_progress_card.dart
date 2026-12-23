@@ -12,7 +12,11 @@ class PregnancyProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentWeek = pregnancy.currentWeek;
-    final progress = currentWeek / 40;
+    // Same days/280 as the hero card, so both show one progress.
+    final progress =
+        (pregnancy.pregnancyDayAt(DateTime.now()) /
+                PregnancyModel.gestationDays)
+            .clamp(0.0, 1.0);
 
     return AppCard(
       child: Column(
@@ -69,7 +73,7 @@ class PregnancyProgressCard extends StatelessWidget {
             runSpacing: 4,
             children: [
               Text(
-                'Hoàn thành ${(progress * 100).toInt()}%',
+                'Hoàn thành ${(progress * 100).round()}%',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               Text(
