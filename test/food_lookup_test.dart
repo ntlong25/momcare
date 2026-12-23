@@ -313,7 +313,10 @@ void main() {
       expect(find.text('6 kết quả'), findsOneWidget);
       expect(find.text('Rau ngót'), findsOneWidget);
       expect(find.text('bồ ngót'), findsOneWidget);
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsOneWidget,
+      );
       // Verdict badges carry text, not only colour.
       expect(find.text('Tránh'), findsNWidgets(3)); // chip + 2 badges
     });
@@ -378,7 +381,7 @@ void main() {
       expect(inSheet(find.text('Tránh')), findsOneWidget);
       expect(inSheet(find.text(FoodDetailSheet.seeDoctorText)), findsOneWidget);
       expect(
-        inSheet(find.text('Nội dung đang chờ bác sĩ duyệt')),
+        inSheet(find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định')),
         findsOneWidget,
       );
       expect(
@@ -455,7 +458,10 @@ void main() {
       expect(find.text('Dinh dưỡng tuần 12'), findsOneWidget);
       expect(find.text('Ăn đủ đạm'), findsOneWidget);
       expect(find.text('Uống đủ nước'), findsOneWidget);
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('week 0 shows the pre-pregnancy title', (tester) async {
@@ -474,7 +480,10 @@ void main() {
     testWidgets('approved content has no draft note', (tester) async {
       await pumpCard(tester, 14);
       expect(find.text('Dinh dưỡng tuần 14'), findsOneWidget);
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsNothing);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsNothing,
+      );
     });
 
     test('every bundled week 0-42 has a focus line', () {

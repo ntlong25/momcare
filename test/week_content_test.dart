@@ -203,7 +203,10 @@ void main() {
       expect(find.text('quả chuối'), findsOneWidget);
       expect(find.text('25.6 cm'), findsOneWidget);
       expect(find.text('300 g'), findsOneWidget);
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsOneWidget);
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsOneWidget,
+      );
 
       final list = find.byType(Scrollable).last;
       await tester.scrollUntilVisible(

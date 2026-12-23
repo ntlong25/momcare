@@ -11,6 +11,10 @@ class AppConstants {
   static const String medicalDisclaimerUrl =
       'https://example.com/momcare/medical-disclaimer';
 
+  /// Contact shown in the privacy policy, in the app and in
+  /// `docs/privacy-policy.html`.
+  static const String supportEmail = 'romnon4807@gmail.com';
+
   /// False for an empty URL or one on the reserved example.com domain.
   static bool isPublishedUrl(String url) {
     final host = Uri.tryParse(url.trim())?.host.toLowerCase() ?? '';

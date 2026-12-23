@@ -106,6 +106,12 @@ class ThaiGiaoReminderService {
     await save(current.copyWith(enabled: false));
   }
 
+  /// Cancels the scheduled reminder but keeps the user's setting.
+  static Future<void> pause() async {
+    if (!(await load()).enabled) return;
+    await NotificationService.cancelNotification(notificationId);
+  }
+
   /// Re-registers the reminder on app start when the user enabled it.
   static Future<void> rescheduleIfEnabled() async {
     final settings = await load();

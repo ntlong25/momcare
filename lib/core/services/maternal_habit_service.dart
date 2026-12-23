@@ -137,6 +137,14 @@ class MaternalHabitService {
     }
   }
 
+  /// Cancels the scheduled reminders but keeps the user's settings.
+  static Future<void> pauseReminders() async {
+    final habits = await loadHabits();
+    for (final habit in habits.where((h) => h.reminderEnabled)) {
+      await _cancelReminder(habit.id);
+    }
+  }
+
   static Future<void> _cancelReminder(String habitId) async {
     await NotificationService.cancelNotification(notificationIdFor(habitId));
     await NotificationService.cancelNotification(habitId.hashCode);

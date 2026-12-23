@@ -49,9 +49,28 @@ class _AddAppointmentScreenState extends State<AddAppointmentScreen> {
       if (initialDate != null) {
         _selectedDate = initialDate;
         _selectedTime = const TimeOfDay(hour: 8, minute: 0);
+        // Today's 8:00 may be over: suggest tomorrow morning instead.
+        if (_selectedDateTime.isBefore(DateTime.now())) {
+          final now = DateTime.now();
+          _selectedDate = DateTime(now.year, now.month, now.day + 1);
+        }
       }
     }
   }
+
+  @visibleForTesting
+  void setSelectionForTest(DateTime value) => setState(() {
+    _selectedDate = value;
+    _selectedTime = TimeOfDay.fromDateTime(value);
+  });
+
+  DateTime get _selectedDateTime => DateTime(
+    _selectedDate.year,
+    _selectedDate.month,
+    _selectedDate.day,
+    _selectedTime.hour,
+    _selectedTime.minute,
+  );
 
   void _loadExistingAppointment() {
     final apt = widget.appointment!;
@@ -154,7 +173,10 @@ class _AddAppointmentScreenState extends State<AddAppointmentScreen> {
               const SizedBox(height: 12),
               SwitchListTile(
                 title: const Text('Bật nhắc hẹn'),
-                subtitle: const Text('Nhận thông báo trước lịch hẹn'),
+                subtitle: const Text(
+                  'Thông báo có thể đến trễ, tối đa khoảng 1 giờ. '
+                  'Với lịch quan trọng, hãy chọn nhắc sớm.',
+                ),
                 value: _reminderEnabled,
                 onChanged: (value) {
                   setState(() {
@@ -319,13 +341,19 @@ class _AddAppointmentScreenState extends State<AddAppointmentScreen> {
   Future<void> _saveAppointment() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final appointmentDateTime = DateTime(
-      _selectedDate.year,
-      _selectedDate.month,
-      _selectedDate.day,
-      _selectedTime.hour,
-      _selectedTime.minute,
-    );
+    final appointmentDateTime = _selectedDateTime;
+
+    // An old appointment can still be edited or marked as done, as long as
+    // its time is not moved to another past time.
+    if (appointmentDateTime.isBefore(DateTime.now()) &&
+        appointmentDateTime != widget.appointment?.dateTime) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Giờ hẹn đã qua. Vui lòng chọn thời gian khác.'),
+        ),
+      );
+      return;
+    }
 
     final appointment = AppointmentModel(
       id: widget.appointment?.id ?? const Uuid().v4(),

@@ -69,6 +69,11 @@ class _FakeWidgetBackend implements CycleWidgetBackend {
 class _FakeReminderBackend implements ReminderBackend {
   int permissionRequests = 0;
 
+  bool alreadyAllowed = false;
+
+  @override
+  Future<bool> isAllowed() async => alreadyAllowed;
+
   @override
   Future<bool> requestPermission() async {
     permissionRequests++;

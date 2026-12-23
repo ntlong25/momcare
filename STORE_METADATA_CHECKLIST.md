@@ -14,8 +14,16 @@ Use this checklist to keep Google Play and App Store metadata aligned with the a
 - [ ] Emergency warning signs and medical disclaimer.
 - [ ] In-app Privacy Policy, Medical Disclaimer, and References.
 - [ ] Delete all local data inside the app.
+- [ ] Bump photo journal with in-app camera; user-initiated sharing through the system share sheet.
+- [ ] Manual fertility log (LH test, cervical mucus, basal temperature, optional intimacy day) and fertile window estimates.
+- [ ] Opt-in fertile-day notifications.
+- [ ] Android home-screen widgets: quick camera and cycle calendar.
+- [ ] Kick counter, contraction timer, health diary PDF export.
 
 ## Claims to Avoid in V1
+- [ ] Do not claim that content is reviewed or approved by doctors.
+- [ ] Do not claim that all data is encrypted: photos, counters, clinic, notification schedule and widget data are not.
+- [ ] Do not present fertility estimates as contraception or as a chance of pregnancy.
 - [ ] Do not claim account login.
 - [ ] Do not claim Supabase/cloud sync or backup.
 - [ ] Do not claim analytics personalization.
@@ -40,6 +48,7 @@ Use this checklist to keep Google Play and App Store metadata aligned with the a
 - [ ] Clearly state app is informational and tracking-only.
 - [ ] State app does not diagnose, treat, monitor emergencies, or replace medical professionals.
 - [ ] State Health Connect use is limited to reading menstrual cycle data after user permission.
+- [ ] Explain CAMERA: bump photos only, kept on the device.
 - [ ] Provide public Privacy Policy URL before submission.
 - [ ] Provide contact/support email before submission.
 

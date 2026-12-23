@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Upload key, see README "Build bản phát hành". Never committed.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasUploadKey = keystoreProperties.containsKey("storeFile")
 
 android {
     namespace = "com.ntlong25.momcare"
@@ -31,14 +40,25 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasUploadKey) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // NOTE: For production release, create a keystore and configure signing:
-            // 1. Generate keystore: keytool -genkey -v -keystore ~/upload-keystore.jks ...
-            // 2. Create android/key.properties with keystore credentials
-            // 3. Update signingConfig below
-            // For now, using debug keys to allow `flutter run --release` during development
-            signingConfig = signingConfigs.getByName("debug")
+            // Without key.properties the debug key keeps `flutter run --release`
+            // working, but Google Play rejects that build.
+            signingConfig = signingConfigs.getByName(if (hasUploadKey) "release" else "debug")
+            if (!hasUploadKey) {
+                logger.warn("MomCare+: no android/key.properties, release is signed with the debug key.")
+            }
         }
     }
 }

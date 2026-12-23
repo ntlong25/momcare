@@ -550,7 +550,10 @@ void main() {
       final tip = tips.itemForDay(contentDay)!;
       expect(find.text('Gợi ý hôm nay'), findsOneWidget);
       expect(find.text(tip.title), findsOneWidget);
-      expect(find.text('Nội dung đang chờ bác sĩ duyệt'), findsNWidgets(2));
+      expect(
+        find.text('Thông tin tham khảo, chưa được bác sĩ thẩm định'),
+        findsNWidgets(2),
+      );
       expect(find.textContaining('Hãy uống đủ nước mỗi ngày'), findsNothing);
 
       final todos = weeks[17]!.todoThisWeek;

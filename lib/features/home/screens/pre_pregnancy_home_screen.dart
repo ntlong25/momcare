@@ -74,8 +74,35 @@ class _PrePregnancyHomeScreenState
         return;
       }
       // Once per install; does nothing after the first time.
-      FertilityReminderService.askOnce();
+      FertilityReminderService.askOnce(confirm: _confirmNotifications);
     });
+  }
+
+  /// Shown instead of the system dialog when notifications are already
+  /// allowed for something else.
+  Future<bool> _confirmNotifications() async {
+    if (!mounted) return false;
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Nhận thông báo ngày dễ thụ thai?'),
+        content: const Text(
+          'Nội dung có thể hiện trên màn hình khóa. '
+          'Bạn có thể đổi sang kiểu Kín đáo hoặc tắt ở màn Chu kỳ.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Để sau'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Nhận thông báo'),
+          ),
+        ],
+      ),
+    );
+    return accepted ?? false;
   }
 
   @override

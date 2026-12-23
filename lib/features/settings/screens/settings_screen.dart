@@ -146,11 +146,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                   title: const Text('Cân nặng trước khi mang thai'),
                   subtitle: Text(
                     _pregnancy!.prePregnancyWeight != null
-                        ? '${_pregnancy!.prePregnancyWeight} kg'
+                        ? '${HealthValidators.formatNumber(_pregnancy!.prePregnancyWeight!)} kg'
                         : 'Chưa cài đặt',
                   ),
                   trailing: const Icon(Icons.edit),
                   onTap: () => _changeWeight(context),
+                ),
+              if (_pregnancy != null)
+                ListTile(
+                  key: const ValueKey('settings-height'),
+                  leading: const Icon(Icons.height),
+                  title: const Text('Chiều cao'),
+                  subtitle: Text(
+                    _pregnancy!.height != null
+                        ? '${HealthValidators.formatNumber(_pregnancy!.height!)} cm'
+                        : 'Chưa cài đặt',
+                  ),
+                  trailing: const Icon(Icons.edit),
+                  onTap: _changeHeight,
                 ),
             ]),
             const Divider(),
@@ -415,6 +428,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     }
 
     controller.dispose();
+  }
+
+  Future<void> _changeHeight() async {
+    final height = await showDialog<double>(
+      context: context,
+      builder: (_) => _HeightDialog(initial: _pregnancy!.height),
+    );
+    if (height == null || !mounted) return;
+    await DatabaseService.savePregnancy(
+      _pregnancy!.copyWith(height: height, updatedAt: DateTime.now()),
+    );
+    if (!mounted) return;
+    _loadPregnancy();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Đã cập nhật chiều cao')));
   }
 
   void _showAboutDialog(BuildContext context) {
@@ -751,6 +780,66 @@ class _DeleteAllDataConfirmationDialogState
                 : null,
             child: const Text('Xóa dữ liệu'),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Returns the new height in cm, or null when cancelled.
+class _HeightDialog extends StatefulWidget {
+  final double? initial;
+
+  const _HeightDialog({this.initial});
+
+  @override
+  State<_HeightDialog> createState() => _HeightDialogState();
+}
+
+class _HeightDialogState extends State<_HeightDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final _controller = TextEditingController(
+    text: widget.initial == null
+        ? ''
+        : HealthValidators.formatNumber(widget.initial!),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Đổi chiều cao'),
+      content: Form(
+        key: _formKey,
+        child: TextFormField(
+          controller: _controller,
+          decoration: const InputDecoration(labelText: 'Chiều cao (cm)'),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          autofocus: true,
+          validator: (value) => (value ?? '').trim().isEmpty
+              ? 'Vui lòng nhập chiều cao'
+              : HealthValidators.validateHeight(value),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Hủy'),
+        ),
+        TextButton(
+          onPressed: () {
+            if (!_formKey.currentState!.validate()) return;
+            Navigator.pop(
+              context,
+              HealthValidators.parseDecimal(_controller.text),
+            );
+          },
+          child: const Text('Lưu'),
         ),
       ],
     );

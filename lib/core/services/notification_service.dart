@@ -103,6 +103,22 @@ class NotificationService {
     return iosAllowed ?? androidAllowed ?? true;
   }
 
+  /// Whether notifications are already allowed, without asking.
+  static Future<bool> notificationsAllowed() async {
+    final ios = await _notifications
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
+        ?.checkPermissions();
+    if (ios != null) return ios.isEnabled;
+    return await _notifications
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.areNotificationsEnabled() ??
+        false;
+  }
+
   /// Tap on a fertile-day notification (iOS; Android uses its own channel).
   static void Function()? onCalendarTap;
 
@@ -209,7 +225,8 @@ class NotificationService {
       await scheduleNotification(
         id: id,
         title: 'Nhắc lịch hẹn',
-        body: '$title sau ${_formatLeadTime(minutesBefore)}',
+        // The time itself, not "in 1 hour": Android may deliver it late.
+        body: '$title lúc ${_formatTime(appointmentTime)}',
         scheduledDate: notificationTime,
         payload: 'appointment',
         requestPermission: requestPermission,
@@ -217,12 +234,10 @@ class NotificationService {
     }
   }
 
-  static String _formatLeadTime(int minutes) {
-    if (minutes >= 1440 && minutes % 1440 == 0) {
-      return '${minutes ~/ 1440} ngày';
-    }
-    if (minutes >= 60 && minutes % 60 == 0) return '${minutes ~/ 60} giờ';
-    return '$minutes phút';
+  static String _formatTime(DateTime t) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(t.hour)}:${two(t.minute)} ngày '
+        '${two(t.day)}/${two(t.month)}';
   }
 
   static Future<void> scheduleMedicationReminder({

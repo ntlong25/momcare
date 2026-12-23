@@ -2,6 +2,11 @@
 /// Ensures medical data is within safe and realistic ranges
 class HealthValidators {
   // Weight validation (kg)
+  /// "55" for 55.0 and "55,5" for 55.5, as written in Vietnamese.
+  static String formatNumber(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(1).replaceAll('.', ',');
+
   static const double minWeight = 30.0;
   static const double maxWeight = 300.0;
 
@@ -54,7 +59,7 @@ class HealthValidators {
     }
 
     if (weight < minWeight || weight > maxWeight) {
-      return 'Cân nặng phải trong khoảng $minWeight-$maxWeight kg';
+      return 'Cân nặng phải trong khoảng ${formatNumber(minWeight)}-${formatNumber(maxWeight)} kg';
     }
 
     return null;
@@ -73,7 +78,7 @@ class HealthValidators {
     }
 
     if (height < minHeight || height > maxHeight) {
-      return 'Chiều cao phải trong khoảng $minHeight-$maxHeight cm';
+      return 'Chiều cao phải trong khoảng ${formatNumber(minHeight)}-${formatNumber(maxHeight)} cm';
     }
 
     return null;

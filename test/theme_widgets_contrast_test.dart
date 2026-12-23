@@ -346,7 +346,9 @@ void main() {
       testWidgets('draft note is a warning container ($name)', (tester) async {
         await tester.pumpWidget(_app(theme, const _StatusGallery()));
         await tester.pumpAndSettle();
-        final label = find.text('Nội dung đang chờ bác sĩ duyệt');
+        final label = find.text(
+          'Thông tin tham khảo, chưa được bác sĩ thẩm định',
+        );
         expect(decorationColor(tester, label), sem.warningContainer);
         expect(
           _contrast(textColor(tester, label), sem.warningContainer),
